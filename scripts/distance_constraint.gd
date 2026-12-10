@@ -14,8 +14,6 @@ func _physics_process(delta):
 	if anchor_to_ball.length() >= max_length:
 		# Compute constraint (position)
 		var constrained_pos = anchor_pos + anchor_to_ball.limit_length(max_length)
-		if (constrained_pos - ball_pos).length() > 20:
-			print("Foo!")
 		# Compute constraint (velocity)
 		var proj_vel = ball.linear_velocity.project(anchor_to_ball)
 		var constrained_vel = ball.linear_velocity - proj_vel
