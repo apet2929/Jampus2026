@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dv4daj5q7d7th"]
+
+[ext_resource type="PackedScene" uid="uid://b57r84dg4vtpx" path="res://scenes/reindeer.tscn" id="1_a7tuf"]
+[ext_resource type="Texture2D" uid="uid://dndw1vstm6tpy" path="res://assets/sprites/Screenshot 2026-12-08 at 10.10.52 AM.jpg" id="1_s1rm4"]
+[ext_resource type="PackedScene" uid="uid://c614436yngdg1" path="res://scenes/car.tscn" id="2_ur0e5"]
+[ext_resource type="PackedScene" uid="uid://c1kuvfu0s3xub" path="res://scenes/sleigh.tscn" id="4_cb0s1"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_27d7j"]
+size = Vector2(8, 8)
+
+[node name="Track" type="Node" unique_id=1373630054]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1598840172]
+position = Vector2(903, 512)
+zoom = Vector2(0.66, 0.66)
+
+[node name="Track" type="Sprite2D" parent="." unique_id=829590760]
+position = Vector2(918, 516)
+texture = ExtResource("1_s1rm4")
+
+[node name="Car" parent="." unique_id=328650713 instance=ExtResource("2_ur0e5")]
+visible = false
+position = Vector2(728, 726)
+
+[node name="Reindeer" parent="." unique_id=1872385113 instance=ExtResource("1_a7tuf")]
+position = Vector2(726, 682)
+collision_layer = 8
+collision_mask = 15
+
+[node name="AnchorPoint" type="Marker2D" parent="Reindeer" unique_id=526594799]
+position = Vector2(-30, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Reindeer/AnchorPoint" unique_id=1754870058]
+texture = SubResource("PlaceholderTexture2D_27d7j")
+
+[node name="Sleigh" parent="." unique_id=494816585 node_paths=PackedStringArray("anchor_point") instance=ExtResource("4_cb0s1")]
+position = Vector2(653, 683)
+collision_layer = 16
+collision_mask = 23
+gravity_scale = 0.0
+linear_damp = 0.1
+anchor_point = NodePath("../Reindeer/AnchorPoint")
+max_rope_length = 30.0
+
+[node name="Rope" type="Line2D" parent="Sleigh" unique_id=205065703]
+position = Vector2(12, 0)
+points = PackedVector2Array(0, 0, 20, 0)
+width = 3.0
+default_color = Color(0.3714313, 0.22421342, 0.07720066, 1)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b57r84dg4vtpx"]
+
+[ext_resource type="Script" uid="uid://c44awbrsph34x" path="res://scripts/reindeer.gd" id="1_15ei7"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mej25"]
+size = Vector2(32, 64)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2ltq"]
+height = 57.93
+
+[node name="Reindeer" type="CharacterBody2D" unique_id=1872385113]
+script = ExtResource("1_15ei7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=600431976]
+modulate = Color(0, 1, 0.83137256, 1)
+texture_filter = 1
+texture_repeat = 2
+rotation = 1.5707964
+texture = SubResource("PlaceholderTexture2D_mej25")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773815054]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_h2ltq")

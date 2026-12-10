@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c1kuvfu0s3xub"]
+
+[ext_resource type="Script" uid="uid://bk1x5c5to5lh2" path="res://scripts/sleigh.gd" id="1_wofy1"]
+[ext_resource type="Script" uid="uid://cdaop2eue1fiy" path="res://scripts/distance_constraint.gd" id="2_smlhj"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wofy1"]
+size = Vector2(32, 32)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smlhj"]
+radius = 13.0
+height = 26.0
+
+[node name="Sleigh" type="RigidBody2D" unique_id=494816585]
+mass = 5.0
+script = ExtResource("1_wofy1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=611429435]
+modulate = Color(0, 1, 0.83137256, 1)
+texture_filter = 1
+texture_repeat = 2
+rotation = 1.5707964
+texture = SubResource("PlaceholderTexture2D_wofy1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769661770]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_smlhj")
+
+[node name="DistanceConstraint" type="Node" parent="." unique_id=1858269911]
+script = ExtResource("2_smlhj")

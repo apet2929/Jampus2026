@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c614436yngdg1"]
+
+[ext_resource type="Script" uid="uid://c7n83gid3bctp" path="res://scripts/car.gd" id="1_c35m8"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_27d7j"]
+size = Vector2(32, 64)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b0jew"]
+height = 57.93
+
+[node name="Car" type="Area2D" unique_id=328650713]
+script = ExtResource("1_c35m8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=152302416]
+modulate = Color(0, 1, 0.83137256, 1)
+texture_filter = 1
+texture_repeat = 2
+rotation = 1.5707964
+texture = SubResource("PlaceholderTexture2D_27d7j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1162427309]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_b0jew")
