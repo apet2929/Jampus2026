@@ -5,6 +5,8 @@ class_name DistanceConstraint2D
 @export var anchor_point: Node2D
 @export var ball: RigidBody2D
 @export var max_length = 100.0
+@export var tension_force = 1.0
+var pulling = false
 
 func _physics_process(delta):
 	var anchor_pos = anchor_point.global_position
@@ -22,3 +24,6 @@ func _physics_process(delta):
 		ball.global_position = constrained_pos
 		ball.linear_velocity = constrained_vel
 		ball.rotation = anchor_to_ball.angle() + PI
+		pulling = true
+	else:
+		pulling = false

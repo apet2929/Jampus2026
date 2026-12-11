@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dndw1vstm6tpy" path="res://assets/sprites/Screenshot 2026-12-08 at 10.10.52 AM.jpg" id="1_s1rm4"]
 [ext_resource type="PackedScene" uid="uid://c614436yngdg1" path="res://scenes/car.tscn" id="2_ur0e5"]
 [ext_resource type="PackedScene" uid="uid://c1kuvfu0s3xub" path="res://scenes/sleigh.tscn" id="4_cb0s1"]
+[ext_resource type="Script" uid="uid://bctj0de816p4h" path="res://scripts/rope.gd" id="5_1b4qh"]
+[ext_resource type="PackedScene" uid="uid://bhlcvtcieqgqy" path="res://scenes/rope_segment.tscn" id="5_idyj8"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_27d7j"]
 size = Vector2(8, 8)
@@ -22,28 +24,63 @@ texture = ExtResource("1_s1rm4")
 visible = false
 position = Vector2(728, 726)
 
-[node name="Reindeer" parent="." unique_id=1872385113 instance=ExtResource("1_a7tuf")]
+[node name="Player" type="Node" parent="." unique_id=1068126662]
+
+[node name="Reindeer" parent="Player" unique_id=1872385113 instance=ExtResource("1_a7tuf")]
 position = Vector2(726, 682)
 collision_layer = 8
 collision_mask = 15
 
-[node name="AnchorPoint" type="Marker2D" parent="Reindeer" unique_id=526594799]
+[node name="AnchorPoint" type="Marker2D" parent="Player/Reindeer" unique_id=526594799]
 position = Vector2(-30, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Reindeer/AnchorPoint" unique_id=1754870058]
+[node name="Sprite2D" type="Sprite2D" parent="Player/Reindeer/AnchorPoint" unique_id=1754870058]
 texture = SubResource("PlaceholderTexture2D_27d7j")
 
-[node name="Sleigh" parent="." unique_id=494816585 node_paths=PackedStringArray("anchor_point") instance=ExtResource("4_cb0s1")]
+[node name="Sleigh" parent="Player" unique_id=494816585 node_paths=PackedStringArray("anchor_point") instance=ExtResource("4_cb0s1")]
 position = Vector2(653, 683)
 collision_layer = 16
 collision_mask = 23
 gravity_scale = 0.0
-linear_damp = 0.1
 anchor_point = NodePath("../Reindeer/AnchorPoint")
 max_rope_length = 30.0
+rope_tension_force = 2000.0
 
-[node name="Rope" type="Line2D" parent="Sleigh" unique_id=205065703]
-position = Vector2(12, 0)
-points = PackedVector2Array(0, 0, 20, 0)
+[node name="Rope" type="Node2D" parent="Player" unique_id=1314736647]
+position = Vector2(693, 682)
+script = ExtResource("5_1b4qh")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="Player/Rope" unique_id=188970783]
+position = Vector2(0, 1)
+node_a = NodePath("../../Reindeer")
+node_b = NodePath("../Segment1")
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="Player/Rope" unique_id=1013666658]
+position = Vector2(-13, 1)
+node_a = NodePath("../Segment1")
+node_b = NodePath("../Segment2")
+
+[node name="PinJoint2D3" type="PinJoint2D" parent="Player/Rope" unique_id=715182010]
+position = Vector2(-27, 1)
+node_a = NodePath("../Segment2")
+node_b = NodePath("../Segment3")
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="Player/Rope" unique_id=1939017562]
+position = Vector2(-27, 1)
+node_a = NodePath("../Segment3")
+node_b = NodePath("../../Sleigh")
+
+[node name="Segment1" parent="Player/Rope" unique_id=1810686271 instance=ExtResource("5_idyj8")]
+position = Vector2(0, 1)
+
+[node name="Segment2" parent="Player/Rope" unique_id=2071658280 instance=ExtResource("5_idyj8")]
+position = Vector2(-13, 1)
+
+[node name="Segment3" parent="Player/Rope" unique_id=1844940815 instance=ExtResource("5_idyj8")]
+position = Vector2(-27, 1)
+
+[node name="Line2D" type="Line2D" parent="Player/Rope" unique_id=205065703]
+position = Vector2(-28, 1)
+points = PackedVector2Array(0, 0, 31, 0, 0, 0)
 width = 3.0
 default_color = Color(0.3714313, 0.22421342, 0.07720066, 1)

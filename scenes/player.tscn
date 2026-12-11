@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b87uqbjvv66d0"]
+
+[ext_resource type="PackedScene" uid="uid://c1kuvfu0s3xub" path="res://scenes/sleigh.tscn" id="1_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://bhlcvtcieqgqy" path="res://scenes/rope_segment.tscn" id="2_dqkch"]
+[ext_resource type="PackedScene" uid="uid://b57r84dg4vtpx" path="res://scenes/reindeer.tscn" id="3_qlg0r"]
+
+[node name="Player" type="Node2D" unique_id=193431271]
+
+[node name="Sleigh" parent="." unique_id=494816585 instance=ExtResource("1_qhqgy")]
+gravity_scale = 0.0
+
+[node name="Segment1" parent="." unique_id=1810686271 instance=ExtResource("2_dqkch")]
+position = Vector2(27, 0)
+gravity_scale = 0.0
+
+[node name="Segment2" parent="." unique_id=21620147 instance=ExtResource("2_dqkch")]
+position = Vector2(52, 0)
+gravity_scale = 0.0
+
+[node name="Reindeer" parent="." unique_id=1872385113 instance=ExtResource("3_qlg0r")]
+position = Vector2(97, 0)
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1627949152]
+position = Vector2(15, 0)
+node_a = NodePath("../Sleigh")
+node_b = NodePath("../Segment1")
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="." unique_id=470246676]
+position = Vector2(39, 0)
+node_a = NodePath("../Segment1")
+node_b = NodePath("../Segment2")
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="." unique_id=47918658]
+position = Vector2(62, 0)
+node_a = NodePath("../Segment2")
+node_b = NodePath("../Reindeer")
+
+[editable path="Sleigh"]
+[editable path="Segment1"]
+[editable path="Segment2"]
