@@ -8,7 +8,11 @@ size = Vector2(32, 64)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2ltq"]
 height = 57.93
 
-[node name="Reindeer" type="CharacterBody2D" unique_id=1872385113]
+[node name="Reindeer" type="RigidBody2D" unique_id=986368364]
+mass = 2.0
+gravity_scale = 0.0
+linear_damp = 2.0
+angular_damp = 1.0
 script = ExtResource("1_15ei7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=600431976]

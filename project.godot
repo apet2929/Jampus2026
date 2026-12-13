@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Jampus2026"
+run/main_scene="uid://dv4daj5q7d7th"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -7,7 +7,10 @@
 [node name="Player" type="Node2D" unique_id=193431271]
 
 [node name="Sleigh" parent="." unique_id=494816585 instance=ExtResource("1_qhqgy")]
+mass = 0.1
 gravity_scale = 0.0
+linear_damp = 22.067
+angular_damp = 23.34
 
 [node name="Segment1" parent="." unique_id=1810686271 instance=ExtResource("2_dqkch")]
 position = Vector2(27, 0)
