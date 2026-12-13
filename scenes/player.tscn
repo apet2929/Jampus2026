@@ -4,13 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://bhlcvtcieqgqy" path="res://scenes/rope_segment.tscn" id="2_dqkch"]
 [ext_resource type="PackedScene" uid="uid://b57r84dg4vtpx" path="res://scenes/reindeer.tscn" id="3_qlg0r"]
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wofy1"]
+size = Vector2(32, 32)
+
 [node name="Player" type="Node2D" unique_id=193431271]
 
 [node name="Sleigh" parent="." unique_id=494816585 instance=ExtResource("1_qhqgy")]
 mass = 0.1
 gravity_scale = 0.0
-linear_damp = 22.067
-angular_damp = 23.34
+
+[node name="Sprite2D" parent="Sleigh" index="0" unique_id=611429435]
+texture = SubResource("PlaceholderTexture2D_wofy1")
 
 [node name="Segment1" parent="." unique_id=1810686271 instance=ExtResource("2_dqkch")]
 position = Vector2(27, 0)

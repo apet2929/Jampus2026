@@ -25,9 +25,6 @@ texture = ExtResource("1_s1rm4")
 [node name="Player" parent="." unique_id=193431271 instance=ExtResource("3_a7tuf")]
 position = Vector2(602, 671)
 
-[node name="Reindeer" parent="Player" index="3" unique_id=1872385113]
-linear_damp = 0.0
-
 [editable path="Player"]
 [editable path="Player/Sleigh"]
 [editable path="Player/Segment1"]

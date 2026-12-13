@@ -1,30 +1,15 @@
 extends RigidBody2D
 
-#
-#@export var max_speed: float = 600.0
-#@export var acceleration: float = 100
-#@export var friction: float = 5.0
-#@export var torque: float = 100
-#
-#var last_vel = Vector2.ZERO
-#
-## Called when the node enters the scene tree for the first time.
-#func _ready() -> void:
-#	pass # Replace with function body.
-#
-#
-#func _process(delta: float) -> void:
-#	var input_rotation = Input.get_axis("ui_left", "ui_right")
-#	var throttle = Input.get_axis("ui_up", "ui_down")
-#	var t = torque * delta * input_rotation
-#	self.apply_torque(t)
-#	var f = throttle * acceleration * delta * Vector2.from_angle(self.rotation)
-#	self.apply_central_force(f)
-#	print(t)
-#	print(f)
-#	print(self.linear_velocity)
+# 3 knobs and dials here:
+# Reindeer mass vs player mass 
+# Force and torque in proportion to above
+# Linear and Angular Dampening for sleigh and reindeer
+# Higher dampening -> higher max force & torque, flatter movement
+# Lower dampening -> more fluid, dynamic, and chaotic. prone to blowing up  
 
-
+# I saw nothing, so I added more force
+# I saw the force still wasn't doing much, so I decreased the mass
+# Even with too much force, 
 
 # We can adjust this in the Inspector to change how fast the ship accelerates.
 @export var thrust_power: float = 500.0
