@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://g3qj1mhy6oa4"]
+
+[ext_resource type="Texture2D" uid="uid://cl0cwtppeqx7n" path="res://assets/sprites/snowball.png" id="1_ve52p"]
+
+[sub_resource type="Curve" id="Curve_ujryj"]
+_data = [Vector2(0.006257821, 0.3296854), 0.0, 2.0299006, 0, 0, Vector2(0.44555697, 0.9972641), 0.0, 0.0, 0, 0, Vector2(0.99624527, 0.1737346), -2.9226472, 0.0, 0, 0]
+point_count = 3
+
+[node name="SnowballExplosionParticles" type="CPUParticles2D" unique_id=2009168121]
+emitting = false
+texture = ExtResource("1_ve52p")
+lifetime = 0.33
+one_shot = true
+explosiveness = 0.6
+randomness = 0.26
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 9.62
+initial_velocity_max = 283.22
+scale_amount_min = 0.1
+scale_amount_max = 0.3
+scale_amount_curve = SubResource("Curve_ujryj")

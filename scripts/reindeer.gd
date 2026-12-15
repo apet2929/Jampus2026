@@ -34,7 +34,12 @@ func _physics_process(delta):
 	if Input.is_action_pressed("ui_up"):
 		force += 1
 	if Input.is_action_pressed("ui_down"):
-		force -= 1
+		if self.linear_velocity.length() > estimate_max_speed / 10 and \
+			self.linear_velocity.normalized() \
+				.dot(Vector2.from_angle(self.rotation)) > 0.5: # velocity relatively inline
+			force -= 1
+		else:
+			print("Out of line")
 	if Input.is_action_pressed("ui_left"):
 		torque -= 1
 	if Input.is_action_pressed("ui_right"):
@@ -85,3 +90,7 @@ func set_gallop_pitch_scale():
 func set_gallop_volume():
 	var norm = linear_velocity.length() / estimate_max_speed
 	$GallopAudio.volume_db = self.gallop_volume_curve.sample(norm)
+
+
+func _on_body_entered(body: Node) -> void:
+	print("Gift body entered by: " + str(body))

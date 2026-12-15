@@ -1,8 +1,8 @@
 class_name Gift
 extends Node
 
-@onready var physics_gift: RigidBody2D = $PhysicsGift
-@onready var area_gift: Area2D = $AreaGift
+@onready var physics_gift: RigidBody2D = $PhysicsGift # layer 9
+@onready var area_gift: Area2D = $AreaGift # layer 10 
 
 func _ready() -> void:
 	physics_gift.visible = false
@@ -10,7 +10,8 @@ func _ready() -> void:
 	area_gift.body_entered.connect(gift_picked_up)
 
 
-func gift_picked_up(_g):
+func gift_picked_up(by: PhysicsBody2D):
+	print("Gift picked up by" + str(by))
 	Globals.gift_picked_up.emit(self)
 
 func shoot(vel: Vector2):

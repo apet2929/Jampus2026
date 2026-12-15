@@ -6,11 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://b87uqbjvv66d0" path="res://scenes/player.tscn" id="2_p57ef"]
 [ext_resource type="Texture2D" uid="uid://brcnvntliqydi" path="res://assets/sprites/snow2.jpg" id="2_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://cl0cwtppeqx7n" path="res://assets/sprites/snowball.png" id="3_u5sy4"]
-[ext_resource type="Texture2D" uid="uid://2nvqkwpds3pk" path="res://assets/sprites/snowman.png" id="4_gee14"]
 [ext_resource type="Texture2D" uid="uid://eihpbflmswh2" path="res://assets/sprites/kenney_tiny-city/Tilemap/tilemap_packed.png" id="5_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://1mj1u06uux62" path="res://assets/sprites/road.png" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://dhovi31gr1hht" path="res://scripts/gift_spawner.gd" id="9_0tnpc"]
-[ext_resource type="PackedScene" uid="uid://bpj556kgvj055" path="res://scenes/gift.tscn" id="10_vtaks"]
+[ext_resource type="PackedScene" uid="uid://brpxkwu1wpw26" path="res://scenes/snowman.tscn" id="9_dinhu"]
+[ext_resource type="PackedScene" uid="uid://db2xyg27orcfl" path="res://scenes/gift_2.tscn" id="11_dinhu"]
 [ext_resource type="PackedScene" uid="uid://dd3mrmm561ccg" path="res://scenes/gift_receiver.tscn" id="12_dinhu"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_gee14"]
@@ -78,10 +78,7 @@ pattern_0 = SubResource("TileMapPattern_gee14")
 pattern_1 = SubResource("TileMapPattern_0tnpc")
 pattern_2 = SubResource("TileMapPattern_vtaks")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_idyj8"]
-radius = 40.0
-
-[node name="Game" type="Node" unique_id=1373630054]
+[node name="Game" type="Node2D" unique_id=1440114828]
 script = ExtResource("1_kvpfn")
 
 [node name="GameTimer" type="Timer" parent="." unique_id=858124697]
@@ -165,23 +162,17 @@ tile_set = SubResource("TileSet_idyj8")
 [node name="Player" parent="." unique_id=193431271 instance=ExtResource("2_p57ef")]
 position = Vector2(602, 671)
 
+[node name="Sleigh" parent="Player" index="0" unique_id=494816585]
+collision_mask = 265
+angular_damp = 30.0
+
 [node name="Snowball" type="Sprite2D" parent="." unique_id=1191993626]
 position = Vector2(1019, 747)
 scale = Vector2(0.26585186, 0.26585186)
 texture = ExtResource("3_u5sy4")
 
-[node name="Snowman" type="RigidBody2D" parent="." unique_id=1401600911]
-collision_layer = 8
-collision_mask = 0
-
-[node name="Snowman" type="Sprite2D" parent="Snowman" unique_id=308915623]
-position = Vector2(1.0000005, -24)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_gee14")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Snowman" unique_id=1093551002]
-position = Vector2(3, 1)
-shape = SubResource("CircleShape2D_idyj8")
+[node name="Snowman" parent="." unique_id=389943096 instance=ExtResource("9_dinhu")]
+position = Vector2(75, 0)
 
 [node name="GiftSpawner" type="Node" parent="." unique_id=1880573853]
 script = ExtResource("9_0tnpc")
@@ -192,7 +183,9 @@ script = ExtResource("9_0tnpc")
 
 [node name="Gifts" type="Node" parent="GiftSpawner" unique_id=737242936]
 
-[node name="Gift" parent="GiftSpawner/Gifts" unique_id=676354944 instance=ExtResource("10_vtaks")]
+[node name="Gift2" parent="GiftSpawner/Gifts" unique_id=31901223 node_paths=PackedStringArray("camera") instance=ExtResource("11_dinhu")]
+position = Vector2(852, 662)
+camera = NodePath("../../../Camera2D")
 
 [node name="GiftReceivers" type="Node" parent="GiftSpawner" unique_id=1990763497]
 
@@ -209,3 +202,5 @@ texture = ExtResource("3_u5sy4")
 [editable path="Player/Sleigh"]
 [editable path="Player/Segment1"]
 [editable path="Player/Segment2"]
+[editable path="Player/Segment3"]
+[editable path="Player/Segment4"]

@@ -19,6 +19,8 @@ size = Vector2(32, 64)
 height = 57.93
 
 [node name="Reindeer" type="RigidBody2D" unique_id=986368364]
+collision_layer = 2
+collision_mask = 267
 mass = 2.0
 gravity_scale = 0.0
 linear_damp = 2.0
@@ -51,3 +53,5 @@ pitch_scale = 0.38
 [node name="GallopAudio2" type="AudioStreamPlayer2D" parent="." unique_id=997928415]
 stream = ExtResource("2_mej25")
 volume_db = -80.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

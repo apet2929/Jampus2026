@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://db2xyg27orcfl"]
+
+[ext_resource type="Script" uid="uid://c0cm8tk1o6ann" path="res://scripts/gift2.gd" id="1_at8uw"]
+[ext_resource type="Texture2D" uid="uid://c256hqohpybsi" path="res://assets/sprites/present1.png" id="2_75pen"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_saepn"]
+size = Vector2(32, 30)
+
+[node name="Gift2" type="RigidBody2D" unique_id=31901223]
+collision_layer = 256
+collision_mask = 257
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_at8uw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=897012715]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_saepn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1199860262]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_75pen")

@@ -13,5 +13,8 @@ script = ExtResource("1_2knn2")
 modulate = Color(0.50300574, 0.40524632, 0.8644544, 1)
 
 [node name="AreaGift" parent="." unique_id=676354944 instance=ExtResource("3_w3fd6")]
+collision_layer = 512
+collision_mask = 512
 
 [editable path="PhysicsGift"]
+[editable path="AreaGift"]

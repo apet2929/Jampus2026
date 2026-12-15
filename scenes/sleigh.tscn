@@ -7,6 +7,8 @@
 height = 44.0
 
 [node name="Sleigh" type="RigidBody2D" unique_id=494816585]
+collision_layer = 2
+collision_mask = 11
 mass = 5.0
 linear_damp = 22.0
 angular_damp = 40.13

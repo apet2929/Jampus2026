@@ -5,10 +5,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_dinhu"]
 radius = 20.0
 
-[node name="PhysicsGift" type="RigidBody2D" unique_id=1841288678]
+[node name="PhysicsGift" type="RigidBody2D" unique_id=280230549]
 collision_layer = 257
 collision_mask = 257
-angular_velocity = 3.1415927
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1678409190]
 scale = Vector2(0.1, 0.1)
