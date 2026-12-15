@@ -15,6 +15,6 @@ func spawn_new_gift():
 	var spawn_pos = spawn_positions.pick_random()
 	g.global_position = spawn_pos.global_position
 
-func gift_collected(gift: Gift):
+func gift_collected(gift: Gift2):
 	$Gifts.remove_child(gift)
 	print("Gift collected!")

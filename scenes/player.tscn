@@ -35,8 +35,9 @@ collision_mask = 256
 position = Vector2(416.66656, -33.333294)
 shape = SubResource("RectangleShape2D_tuyoq")
 
-[node name="ShootFrom" type="Marker2D" parent="Sleigh/GiftHandler" unique_id=817850934]
-position = Vector2(239.99998, 299.99997)
+[node name="ShootFrom" type="PinJoint2D" parent="Sleigh/GiftHandler" unique_id=124136760]
+position = Vector2(-1.9073486e-06, 20)
+node_a = NodePath("../..")
 
 [node name="Segment1" parent="." unique_id=1810686271 instance=ExtResource("2_dqkch")]
 position = Vector2(29, -8)

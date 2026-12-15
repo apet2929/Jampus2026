@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c1kuvfu0s3xub"]
 
-[ext_resource type="Script" uid="uid://bk1x5c5to5lh2" path="res://scripts/sleigh.gd" id="1_wofy1"]
 [ext_resource type="Texture2D" uid="uid://ccsaudm8k8lkl" path="res://assets/sprites/sleigh.png" id="2_smlhj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smlhj"]
@@ -12,7 +11,6 @@ collision_mask = 11
 mass = 5.0
 linear_damp = 22.0
 angular_damp = 40.13
-script = ExtResource("1_wofy1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=611429435]
 texture_filter = 1

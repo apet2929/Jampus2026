@@ -6,21 +6,17 @@ var holder: Node2D
 
 func picked_up(by: Node2D):
 	print("Gift picked up by" + str(by))
-	self.call_deferred("do_freeze")
+	#self.call_deferred("do_freeze")
 	holder = by
 
-func shoot(inherited_vel: Vector2, impulse: Vector2):
-	self.linear_velocity = inherited_vel
-	self.call_deferred("do_unfreeze")
-	self.holder = null
-	print(impulse)
+func shoot(impulse: Vector2):
 	self.apply_central_impulse(impulse)
 	camera.target = self
-
-func _process(delta: float) -> void:
-	if holder != null:
-		self.global_position = holder.global_position
-		self.global_rotation = holder.global_rotation
+	holder = null
+	await get_tree().create_timer(5.0).timeout
+	
+	if camera.target == self:
+		Globals.reset_camera.emit()
 
 func do_freeze():
 	self.freeze = true
@@ -30,4 +26,4 @@ func do_freeze():
 func do_unfreeze():
 	self.freeze = false
 	self.visible = true
-	$CollisionShape2D.disabled = false
+	#$CollisionShape2D.disabled = false
