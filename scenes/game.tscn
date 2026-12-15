@@ -1,0 +1,211 @@
+[gd_scene format=4 uid="uid://ltf8iw1asufk"]
+
+[ext_resource type="Script" uid="uid://774sxh4lfsvg" path="res://scripts/camera_follow.gd" id="1_gee14"]
+[ext_resource type="PackedScene" uid="uid://b13tre7g6nn07" path="res://scenes/snow_trail_particles.tscn" id="1_iywne"]
+[ext_resource type="Script" uid="uid://xiqsggagvo2i" path="res://scripts/game.gd" id="1_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://b87uqbjvv66d0" path="res://scenes/player.tscn" id="2_p57ef"]
+[ext_resource type="Texture2D" uid="uid://brcnvntliqydi" path="res://assets/sprites/snow2.jpg" id="2_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://cl0cwtppeqx7n" path="res://assets/sprites/snowball.png" id="3_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://2nvqkwpds3pk" path="res://assets/sprites/snowman.png" id="4_gee14"]
+[ext_resource type="Texture2D" uid="uid://eihpbflmswh2" path="res://assets/sprites/kenney_tiny-city/Tilemap/tilemap_packed.png" id="5_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://1mj1u06uux62" path="res://assets/sprites/road.png" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://dhovi31gr1hht" path="res://scripts/gift_spawner.gd" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://bpj556kgvj055" path="res://scenes/gift.tscn" id="10_vtaks"]
+[ext_resource type="PackedScene" uid="uid://dd3mrmm561ccg" path="res://scenes/gift_receiver.tscn" id="12_dinhu"]
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_gee14"]
+tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 1, 131072, 0, 2, 196608, 0, 3, 262144, 0, 4, 1, 65536, 0, 65537, 65536, 1, 131073, 65536, 2, 196609, 262144, 3, 262145, 262144, 4, 2, 131072, 0, 65538, 131072, 1, 131074, 131072, 2, 196610, 327680, 3, 262146, 327680, 4)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_0tnpc"]
+tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 1, 131072, 0, 2, 196608, 0, 3, 262144, 0, 4, 1, 65536, 0, 65537, 65536, 1, 131073, 65536, 2, 196609, 262144, 3, 262145, 262144, 4, 2, 65536, 0, 65538, 65536, 1, 131074, 65536, 2, 196610, 65536, 3, 262146, 65536, 4, 3, 65536, 0, 65539, 65536, 1, 131075, 65536, 2, 196611, 262144, 3, 262147, 262144, 4, 4, 131072, 0, 65540, 131072, 1, 131076, 131072, 2, 196612, 327680, 3, 262148, 327680, 4)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_vtaks"]
+tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 1, 131072, 0, 2, 196608, 393216, 3, 262144, 393216, 4, 1, 65536, 0, 65537, 65536, 1, 131073, 65536, 2, 196609, 655360, 3, 262145, 655360, 4, 2, 131072, 0, 65538, 131072, 1, 131074, 131072, 2, 196610, 720896, 3, 262146, 720896, 4)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1b4qh"]
+texture = ExtResource("5_0tnpc")
+0:3/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+4:4/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+2:1/0 = 0
+2:0/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+6:5/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+11:3/0 = 0
+10:3/0 = 0
+9:3/0 = 0
+8:3/0 = 0
+7:3/0 = 0
+6:6/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+5:1/0 = 0
+5:0/0 = 0
+4:0/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_idyj8"]
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "House1"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_1b4qh")
+pattern_0 = SubResource("TileMapPattern_gee14")
+pattern_1 = SubResource("TileMapPattern_0tnpc")
+pattern_2 = SubResource("TileMapPattern_vtaks")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_idyj8"]
+radius = 40.0
+
+[node name="Game" type="Node" unique_id=1373630054]
+script = ExtResource("1_kvpfn")
+
+[node name="GameTimer" type="Timer" parent="." unique_id=858124697]
+wait_time = 60.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1598840172 node_paths=PackedStringArray("target")]
+position = Vector2(903, 512)
+zoom = Vector2(0.66, 0.66)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+script = ExtResource("1_gee14")
+target = NodePath("../Player/Sleigh")
+
+[node name="SubViewport" type="SubViewport" parent="Camera2D" unique_id=417325533]
+
+[node name="SnowTrailParticles" parent="Camera2D/SubViewport" unique_id=1453323635 node_paths=PackedStringArray("player") instance=ExtResource("1_iywne")]
+player = NodePath("../../../Player/Sleigh")
+
+[node name="SnowTrailParticles2" parent="Camera2D/SubViewport" unique_id=74223109 node_paths=PackedStringArray("player") instance=ExtResource("1_iywne")]
+player = NodePath("../../../Player/Reindeer")
+
+[node name="Level" type="Node2D" parent="." unique_id=1613792478]
+
+[node name="Snow" type="Node2D" parent="Level" unique_id=1347956201]
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Snow" unique_id=1611283756]
+texture_repeat = 3
+position = Vector2(773, 78)
+texture = ExtResource("2_u5sy4")
+region_enabled = true
+region_rect = Rect2(-2767.2788, -3165.921, 8819.891, 6583.1914)
+
+[node name="Road" type="Node2D" parent="Level" unique_id=132785663]
+
+[node name="Road1" type="Sprite2D" parent="Level/Road" unique_id=1784073987]
+texture_repeat = 2
+position = Vector2(552, 556)
+texture = ExtResource("6_p57ef")
+region_enabled = true
+region_rect = Rect2(0, 0, 1964.8047, 127.643)
+
+[node name="Road2" type="Sprite2D" parent="Level/Road" unique_id=1092166746]
+texture_repeat = 2
+position = Vector2(552, 162)
+texture = ExtResource("6_p57ef")
+region_enabled = true
+region_rect = Rect2(0, 0, 1964.8047, 127.643)
+
+[node name="Road3" type="Sprite2D" parent="Level/Road" unique_id=1232849203]
+texture_repeat = 2
+position = Vector2(749, -490)
+rotation = 1.5707964
+texture = ExtResource("6_p57ef")
+region_enabled = true
+region_rect = Rect2(0, 0, 1964.8047, 127.643)
+
+[node name="Road4" type="Sprite2D" parent="Level/Road" unique_id=749197521]
+texture_repeat = 2
+position = Vector2(1534, 794)
+rotation = 1.5707964
+texture = ExtResource("6_p57ef")
+region_enabled = true
+region_rect = Rect2(0, 0, 1964.8047, 127.643)
+
+[node name="Road5" type="Sprite2D" parent="Level/Road" unique_id=2113843014]
+texture_repeat = 2
+position = Vector2(2449, 1199)
+texture = ExtResource("6_p57ef")
+region_enabled = true
+region_rect = Rect2(0, 0, 1964.8047, 127.643)
+
+[node name="Houses" type="Node2D" parent="Level" unique_id=1842093624]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Level/Houses" unique_id=1691068331]
+position = Vector2(6, 13)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD5//3/AAAAAAAAAAD5//7/AAAAAAEAAAD5////AAAAAAIAAAD5/wAAAAAAAAMAAAD5/wEAAAAAAAQAAAD6//3/AAABAAAAAAD6//7/AAABAAEAAAD6////AAABAAIAAAD6/wAAAAAEAAMAAAD6/wEAAAAEAAQAAAD7//3/AAACAAAAAAD7//7/AAACAAEAAAD7////AAACAAIAAAD7/wAAAAAFAAMAAAD7/wEAAAAFAAQAAAACAP3/AAAAAAAAAAACAP7/AAAAAAEAAAACAP//AAAAAAIAAAACAAAAAAAAAAMAAAACAAEAAAAAAAQAAAADAP3/AAABAAAAAAADAP7/AAABAAEAAAADAP//AAABAAIAAAADAAAAAAAEAAMAAAADAAEAAAAEAAQAAAAEAP3/AAACAAAAAAAEAP7/AAACAAEAAAAEAP//AAACAAIAAAAEAAAAAAAFAAMAAAAEAAEAAAAFAAQAAAAKAP3/AAAAAAAAAAAKAP7/AAAAAAEAAAAKAP//AAAAAAIAAAAKAAAAAAAAAAMAAAAKAAEAAAAAAAQAAAALAP3/AAABAAAAAAALAP7/AAABAAEAAAALAP//AAABAAIAAAALAAAAAAAEAAMAAAALAAEAAAAEAAQAAAAMAP3/AAACAAAAAAAMAP7/AAACAAEAAAAMAP//AAACAAIAAAAMAAAAAAAFAAMAAAAMAAEAAAAFAAQAAAD4/wkAAAAAAAAAAAD4/woAAAAAAAEAAAD4/wsAAAAAAAIAAAD4/wwAAAAAAAMAAAD4/w0AAAAAAAQAAAD5/wkAAAABAAAAAAD5/woAAAABAAEAAAD5/wsAAAABAAIAAAD5/wwAAAAEAAMAAAD5/w0AAAAEAAQAAAD6/wkAAAACAAAAAAD6/woAAAACAAEAAAD6/wsAAAACAAIAAAD6/wwAAAAFAAMAAAD6/w0AAAAFAAQAAAACAAkAAAAAAAAAAAACAAoAAAAAAAEAAAACAAsAAAAAAAIAAAACAAwAAAAAAAMAAAACAA0AAAAAAAQAAAADAAkAAAABAAAAAAADAAoAAAABAAEAAAADAAsAAAABAAIAAAADAAwAAAAEAAMAAAADAA0AAAAEAAQAAAAEAAkAAAACAAAAAAAEAAoAAAACAAEAAAAEAAsAAAACAAIAAAAEAAwAAAAFAAMAAAAEAA0AAAAFAAQAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAEAAAAKAAsAAAAAAAIAAAAKAAwAAAAAAAMAAAAKAA0AAAAAAAQAAAALAAkAAAABAAAAAAALAAoAAAABAAEAAAALAAsAAAABAAIAAAALAAwAAAAEAAMAAAALAA0AAAAEAAQAAAAMAAkAAAACAAAAAAAMAAoAAAACAAEAAAAMAAsAAAACAAIAAAAMAAwAAAAFAAMAAAAMAA0AAAAFAAQAAAAcAAkAAAAAAAAAAAAcAAoAAAAAAAEAAAAcAAsAAAAAAAIAAAAcAAwAAAAAAAMAAAAcAA0AAAAAAAQAAAAdAAkAAAABAAAAAAAdAAoAAAABAAEAAAAdAAsAAAABAAIAAAAdAAwAAAAEAAMAAAAdAA0AAAAEAAQAAAAeAAkAAAACAAAAAAAeAAoAAAACAAEAAAAeAAsAAAACAAIAAAAeAAwAAAAFAAMAAAAeAA0AAAAFAAQAAAAkAAkAAAAAAAAAAAAkAAoAAAAAAAEAAAAkAAsAAAAAAAIAAAAkAAwAAAAAAAMAAAAkAA0AAAAAAAQAAAAlAAkAAAABAAAAAAAlAAoAAAABAAEAAAAlAAsAAAABAAIAAAAlAAwAAAAEAAMAAAAlAA0AAAAEAAQAAAAmAAkAAAACAAAAAAAmAAoAAAACAAEAAAAmAAsAAAACAAIAAAAmAAwAAAAFAAMAAAAmAA0AAAAFAAQAAAAcAP3/AAAAAAAAAAAcAP7/AAAAAAEAAAAcAP//AAAAAAIAAAAcAAAAAAAAAAMAAAAcAAEAAAAAAAQAAAAdAP3/AAABAAAAAAAdAP7/AAABAAEAAAAdAP//AAABAAIAAAAdAAAAAAAEAAMAAAAdAAEAAAAEAAQAAAAeAP3/AAACAAAAAAAeAP7/AAACAAEAAAAeAP//AAACAAIAAAAeAAAAAAAFAAMAAAAeAAEAAAAFAAQAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAEAAAAPAAsAAAAAAAIAAAAPAAwAAAAAAAMAAAAPAA0AAAAAAAQAAAAQAAkAAAABAAAAAAAQAAoAAAABAAEAAAAQAAsAAAABAAIAAAAQAAwAAAAEAAMAAAAQAA0AAAAEAAQAAAARAAkAAAABAAAAAAARAAoAAAABAAEAAAARAAsAAAABAAIAAAARAAwAAAABAAMAAAARAA0AAAABAAQAAAASAAkAAAABAAAAAAASAAoAAAABAAEAAAASAAsAAAABAAIAAAASAAwAAAAEAAMAAAASAA0AAAAEAAQAAAATAAkAAAACAAAAAAATAAoAAAACAAEAAAATAAsAAAACAAIAAAATAAwAAAAFAAMAAAATAA0AAAAFAAQAAAD9/wkAAAAAAAAAAAD9/woAAAAAAAEAAAD9/wsAAAAAAAIAAAD9/wwAAAAGAAMAAAD9/w0AAAAGAAQAAAD+/wkAAAABAAAAAAD+/woAAAABAAEAAAD+/wsAAAABAAIAAAD+/wwAAAAKAAMAAAD+/w0AAAAKAAQAAAD//wkAAAACAAAAAAD//woAAAACAAEAAAD//wsAAAACAAIAAAD//wwAAAALAAMAAAD//w0AAAALAAQAAAAQAP3/AAAAAAAAAAAQAP7/AAAAAAEAAAAQAP//AAAAAAIAAAAQAAAAAAAGAAMAAAAQAAEAAAAGAAQAAAARAP3/AAABAAAAAAARAP7/AAABAAEAAAARAP//AAABAAIAAAARAAAAAAAKAAMAAAARAAEAAAAKAAQAAAASAP3/AAACAAAAAAASAP7/AAACAAEAAAASAP//AAACAAIAAAASAAAAAAALAAMAAAASAAEAAAALAAQAAAAjAP3/AAAAAAAAAAAjAP7/AAAAAAEAAAAjAP//AAAAAAIAAAAjAAAAAAAGAAMAAAAjAAEAAAAGAAQAAAAkAP3/AAABAAAAAAAkAP7/AAABAAEAAAAkAP//AAABAAIAAAAkAAAAAAAKAAMAAAAkAAEAAAAKAAQAAAAlAP3/AAACAAAAAAAlAP7/AAACAAEAAAAlAP//AAACAAIAAAAlAAAAAAALAAMAAAAlAAEAAAALAAQAAADu/wEAAAAAAAAAAADu/wIAAAAAAAEAAADu/wMAAAAAAAIAAADu/wQAAAAGAAMAAADu/wUAAAAGAAQAAADv/wEAAAABAAAAAADv/wIAAAABAAEAAADv/wMAAAABAAIAAADv/wQAAAAKAAMAAADv/wUAAAAKAAQAAADw/wEAAAACAAAAAADw/wIAAAACAAEAAADw/wMAAAACAAIAAADw/wQAAAALAAMAAADw/wUAAAALAAQAAADu/w0AAAAAAAAAAADu/w4AAAAAAAEAAADu/w8AAAAAAAIAAADu/xAAAAAAAAMAAADu/xEAAAAAAAQAAADv/w0AAAABAAAAAADv/w4AAAABAAEAAADv/w8AAAABAAIAAADv/xAAAAAEAAMAAADv/xEAAAAEAAQAAADw/w0AAAACAAAAAADw/w4AAAACAAEAAADw/w8AAAACAAIAAADw/xAAAAAFAAMAAADw/xEAAAAFAAQAAAA=")
+tile_set = SubResource("TileSet_idyj8")
+
+[node name="Player" parent="." unique_id=193431271 instance=ExtResource("2_p57ef")]
+position = Vector2(602, 671)
+
+[node name="Snowball" type="Sprite2D" parent="." unique_id=1191993626]
+position = Vector2(1019, 747)
+scale = Vector2(0.26585186, 0.26585186)
+texture = ExtResource("3_u5sy4")
+
+[node name="Snowman" type="RigidBody2D" parent="." unique_id=1401600911]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Snowman" type="Sprite2D" parent="Snowman" unique_id=308915623]
+position = Vector2(1.0000005, -24)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_gee14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Snowman" unique_id=1093551002]
+position = Vector2(3, 1)
+shape = SubResource("CircleShape2D_idyj8")
+
+[node name="GiftSpawner" type="Node" parent="." unique_id=1880573853]
+script = ExtResource("9_0tnpc")
+
+[node name="GiftSpawnPoints" type="Node" parent="GiftSpawner" unique_id=1256054787]
+
+[node name="Marker2D" type="Marker2D" parent="GiftSpawner/GiftSpawnPoints" unique_id=983941647]
+
+[node name="Gifts" type="Node" parent="GiftSpawner" unique_id=737242936]
+
+[node name="Gift" parent="GiftSpawner/Gifts" unique_id=676354944 instance=ExtResource("10_vtaks")]
+
+[node name="GiftReceivers" type="Node" parent="GiftSpawner" unique_id=1990763497]
+
+[node name="GiftReceiver" parent="GiftSpawner/GiftReceivers" unique_id=1787857118 instance=ExtResource("12_dinhu")]
+position = Vector2(257, 8)
+
+[node name="Sprite2D" type="Sprite2D" parent="GiftSpawner/GiftReceivers/GiftReceiver" unique_id=1169341673]
+scale = Vector2(0.155, 0.155)
+texture = ExtResource("3_u5sy4")
+
+[node name="SpawnTimer" type="Timer" parent="GiftSpawner" unique_id=157090649]
+
+[editable path="Player"]
+[editable path="Player/Sleigh"]
+[editable path="Player/Segment1"]
+[editable path="Player/Segment2"]

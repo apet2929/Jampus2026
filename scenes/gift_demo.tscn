@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bhuxmjxrywu1f"]
+
+[ext_resource type="PackedScene" uid="uid://bpj556kgvj055" path="res://scenes/gift.tscn" id="1_jqjk4"]
+[ext_resource type="PackedScene" uid="uid://dd3mrmm561ccg" path="res://scenes/gift_receiver.tscn" id="2_hmrpm"]
+[ext_resource type="Texture2D" uid="uid://cl0cwtppeqx7n" path="res://assets/sprites/snowball.png" id="3_swmh5"]
+
+[node name="GiftDemo" type="Node2D" unique_id=1812649139]
+
+[node name="Gift" parent="." unique_id=1214801767 instance=ExtResource("1_jqjk4")]
+
+[node name="PhysicsGift" parent="Gift" index="0" unique_id=1841288678]
+position = Vector2(89, 81)
+
+[node name="AreaGift" parent="Gift" index="1" unique_id=676354944]
+position = Vector2(89, 81)
+
+[node name="GiftReceiver" parent="." unique_id=1787857118 instance=ExtResource("2_hmrpm")]
+position = Vector2(318, 84)
+
+[node name="Sprite2D" type="Sprite2D" parent="GiftReceiver" unique_id=1140182646]
+scale = Vector2(0.155, 0.155)
+texture = ExtResource("3_swmh5")
+
+[editable path="Gift"]
+[editable path="Gift/PhysicsGift"]

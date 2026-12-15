@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bpj556kgvj055"]
+
+[ext_resource type="Script" uid="uid://dq4asvobddfjj" path="res://scripts/gift.gd" id="1_2knn2"]
+[ext_resource type="PackedScene" uid="uid://cxnr1fiktcr5n" path="res://scenes/physics_gift.tscn" id="2_0wxtb"]
+[ext_resource type="PackedScene" uid="uid://bkvoh2ip38b60" path="res://scenes/area_gift.tscn" id="3_w3fd6"]
+
+[node name="Gift" type="Node" unique_id=1214801767]
+script = ExtResource("1_2knn2")
+
+[node name="PhysicsGift" parent="." unique_id=1841288678 instance=ExtResource("2_0wxtb")]
+
+[node name="Sprite2D" parent="PhysicsGift" index="0" unique_id=1678409190]
+modulate = Color(0.50300574, 0.40524632, 0.8644544, 1)
+
+[node name="AreaGift" parent="." unique_id=676354944 instance=ExtResource("3_w3fd6")]
+
+[editable path="PhysicsGift"]

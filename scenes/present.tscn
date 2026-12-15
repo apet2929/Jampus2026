@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ba3k4icb8qlty"]
+
+[ext_resource type="Script" uid="uid://dq4asvobddfjj" path="res://scripts/gift.gd" id="1_td0od"]
+[ext_resource type="PackedScene" uid="uid://bpj556kgvj055" path="res://scenes/gift.tscn" id="2_ocun5"]
+[ext_resource type="PackedScene" uid="uid://cxnr1fiktcr5n" path="res://scenes/physics_gift.tscn" id="3_0wxlf"]
+
+[node name="Present" type="Node" unique_id=1214801767]
+script = ExtResource("1_td0od")
+
+[node name="AreaGift" parent="." unique_id=676354944 instance=ExtResource("2_ocun5")]
+
+[node name="PhysicsGift" parent="." unique_id=1841288678 instance=ExtResource("3_0wxlf")]

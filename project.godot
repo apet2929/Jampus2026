@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Jampus2026"
-run/main_scene="uid://dv4daj5q7d7th"
+run/main_scene="uid://ltf8iw1asufk"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Globals="*uid://3ri4esf34g6l"
 
 [display]
 
@@ -23,6 +27,8 @@ window/stretch/aspect="expand"
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=0.0
+2d/default_gravity_vector=Vector2(0, 0)
 
 [rendering]
 

@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://b13tre7g6nn07" path="res://scenes/snow_trail_particles.tscn" id="1_a7tuf"]
 [ext_resource type="Texture2D" uid="uid://dndw1vstm6tpy" path="res://assets/sprites/Screenshot 2026-12-08 at 10.10.52 AM.jpg" id="1_s1rm4"]
 [ext_resource type="PackedScene" uid="uid://b87uqbjvv66d0" path="res://scenes/player.tscn" id="3_a7tuf"]
+[ext_resource type="Texture2D" uid="uid://cl0cwtppeqx7n" path="res://assets/sprites/snowball.png" id="4_cb0s1"]
+[ext_resource type="Texture2D" uid="uid://2nvqkwpds3pk" path="res://assets/sprites/snowman.png" id="5_idyj8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_idyj8"]
+radius = 40.0
 
 [node name="Track" type="Node" unique_id=1373630054]
 
@@ -24,6 +29,22 @@ texture = ExtResource("1_s1rm4")
 
 [node name="Player" parent="." unique_id=193431271 instance=ExtResource("3_a7tuf")]
 position = Vector2(602, 671)
+
+[node name="Snowball" type="Sprite2D" parent="." unique_id=1191993626]
+position = Vector2(1019, 747)
+scale = Vector2(0.26585186, 0.26585186)
+texture = ExtResource("4_cb0s1")
+
+[node name="Snowman" type="RigidBody2D" parent="." unique_id=1401600911]
+
+[node name="Snowman" type="Sprite2D" parent="Snowman" unique_id=308915623]
+position = Vector2(1.0000005, -24)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_idyj8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Snowman" unique_id=1093551002]
+position = Vector2(3, 1)
+shape = SubResource("CircleShape2D_idyj8")
 
 [editable path="Player"]
 [editable path="Player/Sleigh"]

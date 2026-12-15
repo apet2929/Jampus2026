@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://b57r84dg4vtpx"]
 
 [ext_resource type="Script" uid="uid://c44awbrsph34x" path="res://scripts/reindeer.gd" id="1_15ei7"]
+[ext_resource type="AudioStream" uid="uid://cxk5f3rj8orgp" path="res://assets/audio/horses-galloping.mp3" id="2_mej25"]
+
+[sub_resource type="Curve" id="Curve_mej25"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.09898484), 0.0, 0.0, 0, 0, Vector2(1, 0.9746193), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_eajid"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mej25"]
 size = Vector2(32, 64)
@@ -12,8 +22,12 @@ height = 57.93
 mass = 2.0
 gravity_scale = 0.0
 linear_damp = 2.0
-angular_damp = 1.0
+angular_damp = 20.0
 script = ExtResource("1_15ei7")
+thrust_power = 1000.0
+turn_power = 40000.0
+gallop_pitch_scale_curve = SubResource("Curve_mej25")
+gallop_volume_curve = SubResource("Curve_eajid")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=600431976]
 modulate = Color(0, 1, 0.83137256, 1)
@@ -25,3 +39,15 @@ texture = SubResource("PlaceholderTexture2D_mej25")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773815054]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_h2ltq")
+
+[node name="GallopAudio" type="AudioStreamPlayer2D" parent="." unique_id=1159706834]
+stream = ExtResource("2_mej25")
+bus = &"Gallop"
+
+[node name="TurningAudio" type="AudioStreamPlayer2D" parent="." unique_id=1771208724]
+stream = ExtResource("2_mej25")
+pitch_scale = 0.38
+
+[node name="GallopAudio2" type="AudioStreamPlayer2D" parent="." unique_id=997928415]
+stream = ExtResource("2_mej25")
+volume_db = -80.0

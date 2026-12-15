@@ -1,13 +1,10 @@
 [gd_scene format=3 uid="uid://c1kuvfu0s3xub"]
 
 [ext_resource type="Script" uid="uid://bk1x5c5to5lh2" path="res://scripts/sleigh.gd" id="1_wofy1"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wofy1"]
-size = Vector2(32, 32)
+[ext_resource type="Texture2D" uid="uid://ccsaudm8k8lkl" path="res://assets/sprites/sleigh.png" id="2_smlhj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smlhj"]
-radius = 13.0
-height = 26.0
+height = 44.0
 
 [node name="Sleigh" type="RigidBody2D" unique_id=494816585]
 mass = 5.0
@@ -16,11 +13,11 @@ angular_damp = 40.13
 script = ExtResource("1_wofy1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=611429435]
-modulate = Color(0, 1, 0.83137256, 1)
 texture_filter = 1
 texture_repeat = 2
 rotation = 1.5707964
-texture = SubResource("PlaceholderTexture2D_wofy1")
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("2_smlhj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769661770]
 rotation = 1.5707964

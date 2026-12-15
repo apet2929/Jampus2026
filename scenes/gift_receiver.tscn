@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dd3mrmm561ccg"]
+
+[ext_resource type="Script" uid="uid://cqcygqpj4uhgw" path="res://scripts/gift_receiver.gd" id="1_2tvml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5lvm"]
+size = Vector2(50, 50)
+
+[node name="GiftReceiver" type="Area2D" unique_id=1787857118]
+collision_layer = 256
+collision_mask = 256
+script = ExtResource("1_2tvml")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1666480252]
+shape = SubResource("RectangleShape2D_t5lvm")
