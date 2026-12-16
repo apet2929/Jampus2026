@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://brpxkwu1wpw26"]
 
 [ext_resource type="Texture2D" uid="uid://2nvqkwpds3pk" path="res://assets/sprites/snowman.png" id="1_fvwod"]
+[ext_resource type="Script" uid="uid://wspjeurjbcfd" path="res://scripts/snowman.gd" id="1_v53y5"]
 [ext_resource type="PackedScene" uid="uid://g3qj1mhy6oa4" path="res://scenes/snowball_explosion_particles.tscn" id="2_ujryj"]
-[ext_resource type="Script" uid="uid://5bhda1c1np3n" path="res://scripts/emit_particles_on_hit.gd" id="3_o1g3c"]
-[ext_resource type="Script" uid="uid://bctbktc7nbte8" path="res://scripts/collect_points_on_hit.gd" id="4_3gxhq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_idyj8"]
 radius = 40.0
 
 [node name="Snowman" type="RigidBody2D" unique_id=1217852112]
-collision_layer = 8
+collision_layer = 13
 collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_v53y5")
 
 [node name="Snowman" type="Sprite2D" parent="." unique_id=2032042289]
 position = Vector2(1.0000005, -24)
@@ -22,12 +24,5 @@ position = Vector2(3, 1)
 shape = SubResource("CircleShape2D_idyj8")
 
 [node name="CPUParticles2D" parent="." unique_id=2009168121 instance=ExtResource("2_ujryj")]
-
-[node name="EmitParticlesOnHit" type="Node" parent="." unique_id=1358132654 node_paths=PackedStringArray("particles")]
-script = ExtResource("3_o1g3c")
-particles = NodePath("../CPUParticles2D")
-
-[node name="CollectPointsOnHit" type="Node" parent="." unique_id=263435578]
-script = ExtResource("4_3gxhq")
-
-[connection signal="body_entered" from="." to="CollectPointsOnHit" method="on_hit"]
+hue_variation_min = 1.0
+hue_variation_max = 1.0

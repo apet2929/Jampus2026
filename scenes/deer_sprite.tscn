@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://b0upue3mdw71m"]
+
+[ext_resource type="Texture2D" uid="uid://dn3emlhcvblsj" path="res://assets/sprites/reindeer.png" id="1_6rjh4"]
+[ext_resource type="Texture2D" uid="uid://bsldexdgl8xl6" path="res://assets/sprites/reindeer_bl.png" id="2_j8tp3"]
+[ext_resource type="Script" uid="uid://rnwd7c03fi5x" path="res://scripts/deer_sprite.gd" id="2_xsk3o"]
+[ext_resource type="Texture2D" uid="uid://b2eufqs2wxee7" path="res://assets/sprites/reindeer_br.png" id="3_xsk3o"]
+[ext_resource type="Texture2D" uid="uid://xsaeko06lwmn" path="res://assets/sprites/reindeer_fl.png" id="4_vaqrc"]
+[ext_resource type="Texture2D" uid="uid://2ns5lfw213c8" path="res://assets/sprites/reindeer_fr.png" id="5_qe8ug"]
+
+[sub_resource type="Animation" id="Animation_t4n1k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BL:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BR:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FL:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FR:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a8yek"]
+resource_name = "gallop"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BL:offset")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-420, -30), Vector2(0, 0), Vector2(-420, -30)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BR:offset")
+tracks/1/interp = 5
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.110055864, 0.43333334, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-450, 50), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FL:offset")
+tracks/2/interp = 5
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(450, -80), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FR:offset")
+tracks/3/interp = 5
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.24867612, 0.3333333, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(300, 80), Vector2(0, 0), Vector2(0, 0), Vector2(300, 80)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pnvem"]
+_data = {
+&"RESET": SubResource("Animation_t4n1k"),
+&"gallop": SubResource("Animation_a8yek")
+}
+
+[node name="DeerSprite" type="Sprite2D" unique_id=837731716]
+texture = ExtResource("1_6rjh4")
+script = ExtResource("2_xsk3o")
+
+[node name="BL" type="Sprite2D" parent="." unique_id=575066518]
+show_behind_parent = true
+position = Vector2(-884, -247)
+texture = ExtResource("2_j8tp3")
+
+[node name="BR" type="Sprite2D" parent="." unique_id=1650439825]
+show_behind_parent = true
+position = Vector2(-861, 300)
+texture = ExtResource("3_xsk3o")
+
+[node name="FL" type="Sprite2D" parent="." unique_id=421709647]
+show_behind_parent = true
+position = Vector2(184, -272)
+texture = ExtResource("4_vaqrc")
+
+[node name="FR" type="Sprite2D" parent="." unique_id=370160127]
+show_behind_parent = true
+position = Vector2(244, 195)
+texture = ExtResource("5_qe8ug")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=803241602]
+libraries/ = SubResource("AnimationLibrary_pnvem")

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dd3mrmm561ccg"]
 
 [ext_resource type="Script" uid="uid://cqcygqpj4uhgw" path="res://scripts/gift_receiver.gd" id="1_2tvml"]
+[ext_resource type="Texture2D" uid="uid://ckxw5a1sjxh5q" path="res://assets/sprites/arrow.png" id="2_jiq2k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5lvm"]
-size = Vector2(50, 50)
+size = Vector2(111, 74)
 
 [node name="GiftReceiver" type="Area2D" unique_id=1787857118]
 collision_layer = 256
@@ -12,3 +13,8 @@ script = ExtResource("1_2tvml")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1666480252]
 shape = SubResource("RectangleShape2D_t5lvm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2097083052]
+position = Vector2(-2.9999998, -131)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_jiq2k")

@@ -72,20 +72,13 @@ func _physics_process(delta):
 		if torque != 0:
 			if $TurningAudio.playing == false:
 				$TurningAudio.play()
-	
 func set_gallop_pitch_scale():
 	# based on velocity, roughly
 	var norm = linear_velocity.length() / estimate_max_speed
 	
 	# cant speed up audio without shifting pitch, but can shift pitch without changing speed
 	var tempo_scale = self.gallop_pitch_scale_curve.sample(norm) 
-	var pitch_scale = 1.0 / tempo_scale # speed up by x (with pitch shift) -> need to inverse pitch shift without slowing down
 	$GallopAudio.pitch_scale = tempo_scale # speed up/slow down audio
-	# inverse pitch shift
-	var gallop_bus_idx = AudioServer.get_bus_index("Gallop")
-	#print([norm, tempo_scale, $GallopAudio.playing])
-	var pitch_shift: AudioEffectPitchShift = AudioServer.get_bus_effect(gallop_bus_idx, 0)
-	pitch_shift.pitch_scale = pitch_scale
 
 func set_gallop_volume():
 	var norm = linear_velocity.length() / estimate_max_speed

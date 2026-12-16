@@ -7,6 +7,10 @@ var held_gift: Gift2 = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.visible = false
+	
+func _process(_delta: float) -> void:
+	if held_gift and !held_gift.is_inside_tree():
+		held_gift = null
 
 func on_collide(with):
 	if held_gift == null and is_instance_of(with, Gift2):
@@ -21,8 +25,7 @@ func on_collide(with):
 
 func shoot_gift(impulse: Vector2):
 	if held_gift:
-		var inherited_velocity = get_parent().linear_velocity
-		$ShootFrom.node_b = ^""
+		$ShootFrom.node_b = ^"" # unset node_b
 		print("gift: " + str(held_gift.global_position) + " me: " + str(self.global_position))
 		held_gift.shoot(impulse)
 		self.visible = false

@@ -57,43 +57,72 @@ gravity_scale = 0.0
 
 [node name="Reindeer" parent="." unique_id=1872385113 instance=ExtResource("3_qlg0r")]
 position = Vector2(97, 0)
-collision_mask = 269
 thrust_power = 2000.0
 
 [node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1627949152]
 position = Vector2(20, -8)
 node_a = NodePath("../Sleigh")
 node_b = NodePath("../Segment1")
+softness = 3.61
+angular_limit_lower = -1.5446163
+angular_limit_upper = 1.5446163
 
 [node name="PinJoint2D2" type="PinJoint2D" parent="." unique_id=470246676]
 position = Vector2(41, -8)
 node_a = NodePath("../Segment1")
 node_b = NodePath("../Segment2")
+disable_collision = false
+softness = 3.61
+angular_limit_lower = -1.5446163
+angular_limit_upper = 1.5446163
 
-[node name="PinJoint2D4" type="PinJoint2D" parent="." unique_id=47918658]
+[node name="PinJoint2D3" type="PinJoint2D" parent="." unique_id=47918658]
 position = Vector2(62, -8)
 node_a = NodePath("../Segment2")
 node_b = NodePath("../Reindeer")
+softness = 3.61
+angular_limit_lower = -1.5446163
+angular_limit_upper = 1.5446163
 
-[node name="PinJoint2D3" type="PinJoint2D" parent="." unique_id=1137006932]
+[node name="PinJoint2D4" type="PinJoint2D" parent="." unique_id=1137006932]
 position = Vector2(20, 7)
 node_a = NodePath("../Sleigh")
 node_b = NodePath("../Segment3")
+softness = 3.61
+angular_limit_lower = -1.5446163
+angular_limit_upper = 1.5446163
 
 [node name="PinJoint2D5" type="PinJoint2D" parent="." unique_id=1861541404]
 position = Vector2(41, 7)
 node_a = NodePath("../Segment3")
 node_b = NodePath("../Segment4")
+disable_collision = false
+softness = 3.61
+angular_limit_lower = -1.5446163
+angular_limit_upper = 1.5446163
 
 [node name="PinJoint2D6" type="PinJoint2D" parent="." unique_id=1585836636]
 position = Vector2(62, 7)
 node_a = NodePath("../Segment4")
 node_b = NodePath("../Reindeer")
+softness = 3.61
+angular_limit_lower = -1.5446163
+angular_limit_upper = 1.5446163
 
 [node name="UnstickPlayer" type="Node" parent="." unique_id=223014844 node_paths=PackedStringArray("body", "unstick_targets")]
 script = ExtResource("7_fjrip")
 body = NodePath("../Sleigh")
 unstick_targets = [NodePath("../Sleigh"), NodePath("../Segment1"), NodePath("../Segment2")]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1794522733]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+width = 2.0
+default_color = Color(0.28503907, 0.15218735, 0.06673917, 1)
+
+[node name="Line2D2" type="Line2D" parent="." unique_id=746787866]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+width = 2.0
+default_color = Color(0.28378624, 0.23273817, 0.15433258, 1)
 
 [connection signal="body_entered" from="Sleigh/GiftHandler/Area2D" to="Sleigh/GiftHandler" method="on_collide"]
 

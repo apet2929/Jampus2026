@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://c1kuvfu0s3xub"]
 
+[ext_resource type="Texture2D" uid="uid://cl0cwtppeqx7n" path="res://assets/sprites/snowball.png" id="2_4nuwv"]
 [ext_resource type="Texture2D" uid="uid://ccsaudm8k8lkl" path="res://assets/sprites/sleigh.png" id="2_smlhj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smlhj"]
 height = 44.0
+
+[sub_resource type="Gradient" id="Gradient_smlhj"]
+offsets = PackedFloat32Array(0.4988662, 1)
+colors = PackedColorArray(0.51448596, 0.66145337, 0.71626127, 1, 1, 1, 1, 1)
 
 [node name="Sleigh" type="RigidBody2D" unique_id=494816585]
 collision_layer = 2
@@ -22,3 +27,17 @@ texture = ExtResource("2_smlhj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769661770]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_smlhj")
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=1765740723]
+show_behind_parent = true
+position = Vector2(-11, -2)
+amount = 32
+texture = ExtResource("2_4nuwv")
+lifetime = 15.0
+emission_shape = 3
+emission_rect_extents = Vector2(10, 10)
+gravity = Vector2(0, 0)
+scale_amount_min = 0.02
+scale_amount_max = 0.05
+color = Color(0.4351923, 0.43519226, 0.43519226, 1)
+color_ramp = SubResource("Gradient_smlhj")

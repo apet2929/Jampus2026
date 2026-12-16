@@ -1,7 +1,20 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://it4123isuau7"]
 
-[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_j3pel"]
-resource_name = "PitchShift"
+[sub_resource type="AudioEffectChorus" id="AudioEffectChorus_j3pel"]
+resource_name = "Chorus"
+voice/1/delay_ms = 0.0
+voice/1/rate_hz = 1.0
+voice/2/delay_ms = 38.91
+voice/2/depth_ms = 5.18
+
+[sub_resource type="AudioEffectDelay" id="AudioEffectDelay_j3pel"]
+resource_name = "Delay"
+dry = 0.0
+tap1_delay_ms = 603.0
+tap1_level_db = 0.0
+tap1_pan = 0.53
+tap2_delay_ms = 1194.0
+tap2_level_db = 0.0
 
 [resource]
 bus/1/name = &"Gallop"
@@ -10,5 +23,7 @@ bus/1/mute = false
 bus/1/bypass_fx = false
 bus/1/volume_db = 0.0
 bus/1/send = &"Master"
-bus/1/effect/0/effect = SubResource("AudioEffectPitchShift_j3pel")
-bus/1/effect/0/enabled = true
+bus/1/effect/0/effect = SubResource("AudioEffectChorus_j3pel")
+bus/1/effect/0/enabled = false
+bus/1/effect/1/effect = SubResource("AudioEffectDelay_j3pel")
+bus/1/effect/1/enabled = true

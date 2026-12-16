@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://b57r84dg4vtpx"]
 
 [ext_resource type="Script" uid="uid://c44awbrsph34x" path="res://scripts/reindeer.gd" id="1_15ei7"]
+[ext_resource type="PackedScene" uid="uid://b0upue3mdw71m" path="res://scenes/deer_sprite.tscn" id="2_h2ltq"]
 [ext_resource type="AudioStream" uid="uid://cxk5f3rj8orgp" path="res://assets/audio/horses-galloping.mp3" id="2_mej25"]
 
 [sub_resource type="Curve" id="Curve_mej25"]
 _limits = [0.0, 1.5, 0.0, 1.0]
-_data = [Vector2(0, 0.09898484), 0.0, 0.0, 0, 0, Vector2(1, 0.9746193), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.92893404), 0.0, 0.0, 0, 0, Vector2(0.99999994, 1.1040609), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_eajid"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mej25"]
-size = Vector2(32, 64)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2ltq"]
 height = 57.93
@@ -31,12 +29,15 @@ turn_power = 40000.0
 gallop_pitch_scale_curve = SubResource("Curve_mej25")
 gallop_volume_curve = SubResource("Curve_eajid")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=600431976]
-modulate = Color(0, 1, 0.83137256, 1)
-texture_filter = 1
-texture_repeat = 2
-rotation = 1.5707964
-texture = SubResource("PlaceholderTexture2D_mej25")
+[node name="DeerSprite" parent="." unique_id=837731716 instance=ExtResource("2_h2ltq")]
+position = Vector2(0.28013995, 18.484997)
+rotation = 0.059341196
+scale = Vector2(0.03, 0.03)
+
+[node name="DeerSprite2" parent="." unique_id=1743415166 instance=ExtResource("2_h2ltq")]
+position = Vector2(0.2801399, -18.515001)
+scale = Vector2(0.03, 0.03)
+animation_offset = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773815054]
 rotation = 1.5707964
@@ -44,6 +45,7 @@ shape = SubResource("CapsuleShape2D_h2ltq")
 
 [node name="GallopAudio" type="AudioStreamPlayer2D" parent="." unique_id=1159706834]
 stream = ExtResource("2_mej25")
+pitch_scale = 0.8
 bus = &"Gallop"
 
 [node name="TurningAudio" type="AudioStreamPlayer2D" parent="." unique_id=1771208724]
