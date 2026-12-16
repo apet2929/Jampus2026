@@ -19,8 +19,8 @@ size = Vector2(32, 64)
 height = 57.93
 
 [node name="Reindeer" type="RigidBody2D" unique_id=986368364]
-collision_layer = 2
-collision_mask = 267
+collision_layer = 4
+collision_mask = 269
 mass = 2.0
 gravity_scale = 0.0
 linear_damp = 2.0

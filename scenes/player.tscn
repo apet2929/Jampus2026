@@ -57,7 +57,7 @@ gravity_scale = 0.0
 
 [node name="Reindeer" parent="." unique_id=1872385113 instance=ExtResource("3_qlg0r")]
 position = Vector2(97, 0)
-collision_mask = 265
+collision_mask = 269
 thrust_power = 2000.0
 
 [node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1627949152]
