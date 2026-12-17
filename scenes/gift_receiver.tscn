@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cqcygqpj4uhgw" path="res://scripts/gift_receiver.gd" id="1_2tvml"]
 [ext_resource type="Texture2D" uid="uid://ckxw5a1sjxh5q" path="res://assets/sprites/arrow.png" id="2_jiq2k"]
+[ext_resource type="PackedScene" uid="uid://dm1o3qxd27eqb" path="res://scenes/confetti_color.tscn" id="3_oaec7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5lvm"]
 size = Vector2(111, 74)
+
+[sub_resource type="Gradient" id="Gradient_hvxjy"]
+offsets = PackedFloat32Array(0, 0.5, 0.97402596)
+colors = PackedColorArray(0.23826143, 0.6458992, 0.24049178, 1, 0.79, 0.672685, 0.007899993, 1, 0.99935967, 0.61825114, 0.5884358, 1)
 
 [node name="GiftReceiver" type="Area2D" unique_id=1787857118]
 collision_layer = 256
@@ -18,3 +23,15 @@ shape = SubResource("RectangleShape2D_t5lvm")
 position = Vector2(-2.9999998, -131)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_jiq2k")
+
+[node name="Confetti" parent="." unique_id=388455737 instance=ExtResource("3_oaec7")]
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 0.58
+initial_velocity_min = 309.29
+angle_min = -348.9
+angle_max = 200.4
+color_initial_ramp = SubResource("Gradient_hvxjy")
+hue_variation_min = -1.0
+hue_variation_max = 1.0

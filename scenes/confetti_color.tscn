@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dm1o3qxd27eqb"]
+
+[ext_resource type="Texture2D" uid="uid://s2oly8sd463b" path="res://assets/sprites/confetti.tres" id="1_41ne4"]
+
+[node name="ConfettiColor" type="CPUParticles2D" unique_id=388455737]
+texture = ExtResource("1_41ne4")
+explosiveness = 0.34
+randomness = 0.13
+direction = Vector2(0, -1)
+spread = 24.59
+initial_velocity_min = 417.53
+initial_velocity_max = 417.53
+scale_amount_min = 2.0
+scale_amount_max = 3.0

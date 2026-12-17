@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bsdhpfjrb6sxf"]
+
+[ext_resource type="PackedScene" uid="uid://dm1o3qxd27eqb" path="res://scenes/confetti_color.tscn" id="1_xjk0n"]
+
+[sub_resource type="Gradient" id="Gradient_xjk0n"]
+offsets = PackedFloat32Array(0, 0.5, 0.97402596)
+colors = PackedColorArray(0.23826143, 0.6458992, 0.24049178, 1, 0.79, 0.672685, 0.007899993, 1, 0.99935967, 0.61825114, 0.5884358, 1)
+
+[node name="Confetti" type="Node2D" unique_id=1506443199]
+
+[node name="Green" parent="." unique_id=388455737 instance=ExtResource("1_xjk0n")]
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 0.58
+initial_velocity_min = 309.29
+color_initial_ramp = SubResource("Gradient_xjk0n")
+hue_variation_min = -1.0
+hue_variation_max = 1.0

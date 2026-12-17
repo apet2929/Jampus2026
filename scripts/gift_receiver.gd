@@ -11,6 +11,7 @@ func gift_collected(gift: Gift2):
 		print("Gift collected by gift_receiver")
 		Globals.gift_collected.emit(gift)
 		self.set_active(false)
+		$Confetti.emitting = true
 
 func set_active(active):
 	$Sprite2D.visible = active

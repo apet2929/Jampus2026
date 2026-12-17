@@ -61,6 +61,7 @@ _data = {
 anchors_preset = -1
 anchor_right = 0.44444445
 anchor_bottom = 0.9583333
+pivot_offset_ratio = Vector2(1, 1)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 1)
 texture = ExtResource("1_xbphw")

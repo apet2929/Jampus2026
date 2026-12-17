@@ -13,9 +13,8 @@
 [ext_resource type="Shader" uid="uid://comv6qhlyfury" path="res://assets/shaders/snow_reveal.gdshader" id="8_rysoc"]
 [ext_resource type="Script" uid="uid://dhovi31gr1hht" path="res://scripts/gift_spawner.gd" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://bk1x5c5to5lh2" path="res://scripts/sleigh.gd" id="9_kvuet"]
-[ext_resource type="Script" uid="uid://bs0oee685w5l7" path="res://scripts/playable_area.gd" id="10_rysoc"]
-[ext_resource type="Texture2D" uid="uid://bfmapmw70kw7a" path="res://assets/sprites/clker-free-vector-images-cross-296507.svg" id="11_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://dd3mrmm561ccg" path="res://scenes/gift_receiver.tscn" id="12_dinhu"]
+[ext_resource type="Script" uid="uid://csrwbemjn8pcr" path="res://scripts/character_popups.gd" id="15_sww3w"]
 [ext_resource type="Script" uid="uid://by6v0a872g5k7" path="res://scripts/snowman_spawner.gd" id="16_ssvqc"]
 [ext_resource type="AudioStream" uid="uid://brqxjd6y8w10d" path="res://assets/audio/santa/hohoho.mp3" id="18_264po"]
 [ext_resource type="Script" uid="uid://d12t88llumpfy" path="res://scripts/tutorial.gd" id="19_264po"]
@@ -29,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://cey8jf0btfug7" path="res://assets/audio/krampus/jk.mp3" id="26_sgl2t"]
 [ext_resource type="AudioStream" uid="uid://cu0g656kdly5a" path="res://assets/audio/krampus/naughty.mp3" id="27_qouja"]
 [ext_resource type="AudioStream" uid="uid://b866u1po6sapl" path="res://assets/audio/krampus/proudkrampy.mp3" id="28_wljb1"]
+[ext_resource type="Script" uid="uid://cckothmejp45t" path="res://scripts/time_ui.gd" id="29_suyxu"]
 
 [sub_resource type="Curve" id="Curve_j8tp3"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -159,14 +159,6 @@ pattern_0 = SubResource("TileMapPattern_gee14")
 pattern_1 = SubResource("TileMapPattern_0tnpc")
 pattern_2 = SubResource("TileMapPattern_vtaks")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca42v"]
-size = Vector2(6457, 5000)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rysoc"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ssvqc"]
-load_path = "res://.godot/imported/christmas_frame.png-c79eca348b552b18c4340bbeb0ff10d6.ctex"
-
 [node name="Game" type="Node2D" unique_id=1440114828]
 script = ExtResource("1_kvpfn")
 
@@ -281,65 +273,6 @@ scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAD5//3/AAAAAAAAAAD5//7/AAAAAAEAAAD5////AAAAAAIAAAD5/wAAAAAAAAMAAAD5/wEAAAAAAAQAAAD6//3/AAABAAAAAAD6//7/AAABAAEAAAD6////AAABAAIAAAD6/wAAAAAEAAMAAAD6/wEAAAAEAAQAAAD7//3/AAACAAAAAAD7//7/AAACAAEAAAD7////AAACAAIAAAD7/wAAAAAFAAMAAAD7/wEAAAAFAAQAAAACAP3/AAAAAAAAAAACAP7/AAAAAAEAAAACAP//AAAAAAIAAAACAAAAAAAAAAMAAAACAAEAAAAAAAQAAAADAP3/AAABAAAAAAADAP7/AAABAAEAAAADAP//AAABAAIAAAADAAAAAAAEAAMAAAADAAEAAAAEAAQAAAAEAP3/AAACAAAAAAAEAP7/AAACAAEAAAAEAP//AAACAAIAAAAEAAAAAAAFAAMAAAAEAAEAAAAFAAQAAAAKAP3/AAAAAAAAAAAKAP7/AAAAAAEAAAAKAP//AAAAAAIAAAAKAAAAAAAAAAMAAAAKAAEAAAAAAAQAAAALAP3/AAABAAAAAAALAP7/AAABAAEAAAALAP//AAABAAIAAAALAAAAAAAEAAMAAAALAAEAAAAEAAQAAAAMAP3/AAACAAAAAAAMAP7/AAACAAEAAAAMAP//AAACAAIAAAAMAAAAAAAFAAMAAAAMAAEAAAAFAAQAAAD4/wkAAAAAAAAAAAD4/woAAAAAAAEAAAD4/wsAAAAAAAIAAAD4/wwAAAAAAAMAAAD4/w0AAAAAAAQAAAD5/wkAAAABAAAAAAD5/woAAAABAAEAAAD5/wsAAAABAAIAAAD5/wwAAAAEAAMAAAD5/w0AAAAEAAQAAAD6/wkAAAACAAAAAAD6/woAAAACAAEAAAD6/wsAAAACAAIAAAD6/wwAAAAFAAMAAAD6/w0AAAAFAAQAAAACAAkAAAAAAAAAAAACAAoAAAAAAAEAAAACAAsAAAAAAAIAAAACAAwAAAAAAAMAAAACAA0AAAAAAAQAAAADAAkAAAABAAAAAAADAAoAAAABAAEAAAADAAsAAAABAAIAAAADAAwAAAAEAAMAAAADAA0AAAAEAAQAAAAEAAkAAAACAAAAAAAEAAoAAAACAAEAAAAEAAsAAAACAAIAAAAEAAwAAAAFAAMAAAAEAA0AAAAFAAQAAAAcAAkAAAAAAAAAAAAcAAoAAAAAAAEAAAAcAAsAAAAAAAIAAAAcAAwAAAAAAAMAAAAcAA0AAAAAAAQAAAAdAAkAAAABAAAAAAAdAAoAAAABAAEAAAAdAAsAAAABAAIAAAAdAAwAAAAEAAMAAAAdAA0AAAAEAAQAAAAeAAkAAAACAAAAAAAeAAoAAAACAAEAAAAeAAsAAAACAAIAAAAeAAwAAAAFAAMAAAAeAA0AAAAFAAQAAAAkAAkAAAAAAAAAAAAkAAoAAAAAAAEAAAAkAAsAAAAAAAIAAAAkAAwAAAAAAAMAAAAkAA0AAAAAAAQAAAAlAAkAAAABAAAAAAAlAAoAAAABAAEAAAAlAAsAAAABAAIAAAAlAAwAAAAEAAMAAAAlAA0AAAAEAAQAAAAmAAkAAAACAAAAAAAmAAoAAAACAAEAAAAmAAsAAAACAAIAAAAmAAwAAAAFAAMAAAAmAA0AAAAFAAQAAAAcAP3/AAAAAAAAAAAcAP7/AAAAAAEAAAAcAP//AAAAAAIAAAAcAAAAAAAAAAMAAAAcAAEAAAAAAAQAAAAdAP3/AAABAAAAAAAdAP7/AAABAAEAAAAdAP//AAABAAIAAAAdAAAAAAAEAAMAAAAdAAEAAAAEAAQAAAAeAP3/AAACAAAAAAAeAP7/AAACAAEAAAAeAP//AAACAAIAAAAeAAAAAAAFAAMAAAAeAAEAAAAFAAQAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAEAAAAPAAsAAAAAAAIAAAAPAAwAAAAAAAMAAAAPAA0AAAAAAAQAAAAQAAkAAAABAAAAAAAQAAoAAAABAAEAAAAQAAsAAAABAAIAAAAQAAwAAAAEAAMAAAAQAA0AAAAEAAQAAAARAAkAAAABAAAAAAARAAoAAAABAAEAAAARAAsAAAABAAIAAAARAAwAAAABAAMAAAARAA0AAAABAAQAAAASAAkAAAABAAAAAAASAAoAAAABAAEAAAASAAsAAAABAAIAAAASAAwAAAAEAAMAAAASAA0AAAAEAAQAAAATAAkAAAACAAAAAAATAAoAAAACAAEAAAATAAsAAAACAAIAAAATAAwAAAAFAAMAAAATAA0AAAAFAAQAAAD9/wkAAAAAAAAAAAD9/woAAAAAAAEAAAD9/wsAAAAAAAIAAAD9/wwAAAAGAAMAAAD9/w0AAAAGAAQAAAD+/wkAAAABAAAAAAD+/woAAAABAAEAAAD+/wsAAAABAAIAAAD+/wwAAAAKAAMAAAD+/w0AAAAKAAQAAAD//wkAAAACAAAAAAD//woAAAACAAEAAAD//wsAAAACAAIAAAD//wwAAAALAAMAAAD//w0AAAALAAQAAADu/wEAAAAAAAAAAADu/wIAAAAAAAEAAADu/wMAAAAAAAIAAADu/wQAAAAGAAMAAADu/wUAAAAGAAQAAADv/wEAAAABAAAAAADv/wIAAAABAAEAAADv/wMAAAABAAIAAADv/wQAAAAKAAMAAADv/wUAAAAKAAQAAADw/wEAAAACAAAAAADw/wIAAAACAAEAAADw/wMAAAACAAIAAADw/wQAAAALAAMAAADw/wUAAAALAAQAAADu/w0AAAAAAAAAAADu/w4AAAAAAAEAAADu/w8AAAAAAAIAAADu/xAAAAAAAAMAAADu/xEAAAAAAAQAAADv/w0AAAABAAAAAADv/w4AAAABAAEAAADv/w8AAAABAAIAAADv/xAAAAAEAAMAAADv/xEAAAAEAAQAAADw/w0AAAACAAAAAADw/w4AAAACAAEAAADw/w8AAAACAAIAAADw/xAAAAAFAAMAAADw/xEAAAAFAAQAAAA=")
 tile_set = SubResource("TileSet_idyj8")
 navigation_enabled = false
-
-[node name="PlayableArea" type="Area2D" parent="Level" unique_id=1317601113]
-collision_layer = 0
-collision_mask = 256
-script = ExtResource("10_rysoc")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/PlayableArea" unique_id=1369134735]
-position = Vector2(781.5, 157)
-shape = SubResource("RectangleShape2D_ca42v")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Level/PlayableArea" unique_id=972246745]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/PlayableArea/StaticBody2D" unique_id=1529868687]
-position = Vector2(-2447, 1)
-shape = SubResource("WorldBoundaryShape2D_rysoc")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Level/PlayableArea/StaticBody2D" unique_id=1157513324]
-position = Vector2(4059, 161)
-shape = SubResource("WorldBoundaryShape2D_rysoc")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Level/PlayableArea/StaticBody2D" unique_id=1608470049]
-position = Vector2(611, -2350)
-shape = SubResource("WorldBoundaryShape2D_rysoc")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Level/PlayableArea/StaticBody2D" unique_id=621684411]
-position = Vector2(808, 2662)
-shape = SubResource("WorldBoundaryShape2D_rysoc")
-
-[node name="Sprite2D" type="Sprite2D" parent="Level/PlayableArea" unique_id=2115644631]
-
-[node name="Sprite2D2" type="Sprite2D" parent="Level/PlayableArea" unique_id=1026138486]
-texture_repeat = 2
-position = Vector2(947, 2912)
-texture = ExtResource("11_ssvqc")
-region_enabled = true
-region_rect = Rect2(-3753.5415, 0, 11377.025, 462.98523)
-
-[node name="Sprite2D3" type="Sprite2D" parent="Level/PlayableArea" unique_id=2114859432]
-texture_repeat = 2
-position = Vector2(1264, -2561)
-texture = ExtResource("11_ssvqc")
-region_enabled = true
-region_rect = Rect2(-3753.5415, 0, 11377.025, 462.98523)
-
-[node name="Sprite2D4" type="Sprite2D" parent="Level/PlayableArea" unique_id=871636449]
-texture_repeat = 2
-position = Vector2(4294, 56)
-rotation = 1.5707964
-texture = ExtResource("11_ssvqc")
-region_enabled = true
-region_rect = Rect2(-3753.5415, 0, 11377.025, 462.98523)
-
-[node name="Sprite2D5" type="Sprite2D" parent="Level/PlayableArea" unique_id=1965558547]
-texture_repeat = 2
-position = Vector2(-2702, 157)
-rotation = 1.5707964
-texture = ExtResource("11_ssvqc")
-region_enabled = true
-region_rect = Rect2(-3753.5415, 0, 11377.025, 462.98523)
 
 [node name="Player" parent="." unique_id=193431271 node_paths=PackedStringArray("camera") instance=ExtResource("2_p57ef")]
 position = Vector2(602, 671)
@@ -505,61 +438,34 @@ grow_vertical = 2
 size_flags_horizontal = 19
 size_flags_vertical = 19
 
-[node name="ElfReporter" parent="UI/Control" unique_id=1944619572 instance=ExtResource("6_ir15t")]
-unique_name_in_owner = true
-z_index = 1
+[node name="CharacterPopups" type="Control" parent="UI/Control" unique_id=1048171689]
 layout_mode = 1
-anchor_left = 1.0060763
-anchor_top = 1.0
-anchor_right = 1.0060763
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -331.0
-offset_top = -396.0
-offset_right = 181.0
-offset_bottom = 225.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.645, 0.645)
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_sww3w")
 
-[node name="Santa" parent="UI/Control" unique_id=1585036562 instance=ExtResource("6_ir15t")]
-unique_name_in_owner = true
-modulate = Color(0.13873324, 0.41400778, 0.6458943, 1)
-z_index = 1
-layout_mode = 1
-anchor_left = 1.0060763
-anchor_top = 1.0
-anchor_right = 1.0060763
-anchor_bottom = 1.0
-offset_left = -331.0
-offset_top = -396.0
-offset_right = 181.0
-offset_bottom = 225.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.645, 0.645)
-texture = SubResource("CompressedTexture2D_ssvqc")
+[node name="ElfReporter" parent="UI/Control/CharacterPopups" unique_id=1585036562 instance=ExtResource("6_ir15t")]
+layout_mode = 0
+anchors_preset = 0
+
+[node name="Santa" parent="UI/Control/CharacterPopups" unique_id=866133262 instance=ExtResource("6_ir15t")]
+self_modulate = Color(0.5165437, 0.9864357, 0.8560355, 1)
+layout_mode = 0
+anchors_preset = 0
 lines = Array[AudioStream]([ExtResource("18_264po"), ExtResource("18_264po"), ExtResource("19_pl11u"), ExtResource("18_264po"), ExtResource("20_bhx41"), ExtResource("21_qnb83"), ExtResource("22_sww3w"), ExtResource("23_suyxu"), ExtResource("23_suyxu"), ExtResource("24_sgl2t")])
 
-[node name="Krampus" parent="UI/Control" unique_id=638742003 instance=ExtResource("6_ir15t")]
-unique_name_in_owner = true
-modulate = Color(0.5955114, 0.3374381, 0.14790452, 1)
-z_index = 1
-layout_mode = 1
-anchor_left = 1.0060763
-anchor_top = 1.0
-anchor_right = 1.0060763
-anchor_bottom = 1.0
-offset_left = -331.0
-offset_top = -396.0
-offset_right = 181.0
-offset_bottom = 225.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.645, 0.645)
+[node name="Krampus" parent="UI/Control/CharacterPopups" unique_id=758493008 instance=ExtResource("6_ir15t")]
+modulate = Color(0.863939, 0.23504254, 0.42405108, 1)
+layout_mode = 0
+anchors_preset = 0
 lines = Array[AudioStream]([ExtResource("25_suyxu"), ExtResource("26_sgl2t"), ExtResource("27_qouja"), ExtResource("28_wljb1")])
 
 [node name="Tutorial" type="Panel" parent="UI/Control" unique_id=709392084]
 process_mode = 3
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -596,6 +502,13 @@ You have 120 seconds to get as many points as possible
 Press Enter to begin"
 fit_content = true
 horizontal_alignment = 1
+
+[node name="TimeUI" type="RichTextLabel" parent="UI/Control" unique_id=910119494 node_paths=PackedStringArray("timer")]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("29_suyxu")
+timer = NodePath("../../../GameTimer")
 
 [editable path="Player"]
 [editable path="Player/Sleigh"]
