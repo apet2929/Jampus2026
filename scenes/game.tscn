@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://b8r4iwqyrpwy2" path="res://assets/sprites/snowflake.png" id="5_trtic"]
 [ext_resource type="PackedScene" uid="uid://ytsg462yww23" path="res://scenes/elf_reporter.tscn" id="6_ir15t"]
 [ext_resource type="Texture2D" uid="uid://1mj1u06uux62" path="res://assets/sprites/road.png" id="6_p57ef"]
-[ext_resource type="Script" uid="uid://dx8xdyekmqoh" path="res://scripts/elf_reporter.gd" id="7_ca42v"]
 [ext_resource type="Shader" uid="uid://comv6qhlyfury" path="res://assets/shaders/snow_reveal.gdshader" id="8_rysoc"]
 [ext_resource type="Script" uid="uid://dhovi31gr1hht" path="res://scripts/gift_spawner.gd" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://bk1x5c5to5lh2" path="res://scripts/sleigh.gd" id="9_kvuet"]
@@ -18,7 +17,18 @@
 [ext_resource type="Texture2D" uid="uid://bfmapmw70kw7a" path="res://assets/sprites/clker-free-vector-images-cross-296507.svg" id="11_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://dd3mrmm561ccg" path="res://scenes/gift_receiver.tscn" id="12_dinhu"]
 [ext_resource type="Script" uid="uid://by6v0a872g5k7" path="res://scripts/snowman_spawner.gd" id="16_ssvqc"]
+[ext_resource type="AudioStream" uid="uid://brqxjd6y8w10d" path="res://assets/audio/santa/hohoho.mp3" id="18_264po"]
 [ext_resource type="Script" uid="uid://d12t88llumpfy" path="res://scripts/tutorial.gd" id="19_264po"]
+[ext_resource type="AudioStream" uid="uid://bgf261rrjg1m4" path="res://assets/audio/santa/hohomerry.mp3" id="19_pl11u"]
+[ext_resource type="AudioStream" uid="uid://b2o1uvrcov88g" path="res://assets/audio/santa/slayer.mp3" id="20_bhx41"]
+[ext_resource type="AudioStream" uid="uid://dqoyoin23vl82" path="res://assets/audio/santa/fuckyoukrampus.mp3" id="21_qnb83"]
+[ext_resource type="AudioStream" uid="uid://dh4blp5kbif3r" path="res://assets/audio/santa/elftastic.mp3" id="22_sww3w"]
+[ext_resource type="AudioStream" uid="uid://dq64s56jvqcx" path="res://assets/audio/santa/absolutelyjolly.mp3" id="23_suyxu"]
+[ext_resource type="AudioStream" uid="uid://c6bhqi28cqpbv" path="res://assets/audio/santa/youngstrokerthebodysnatcher.mp3" id="24_sgl2t"]
+[ext_resource type="AudioStream" uid="uid://da4f5ym6dab4r" path="res://assets/audio/krampus/coalcoalcoal.mp3" id="25_suyxu"]
+[ext_resource type="AudioStream" uid="uid://cey8jf0btfug7" path="res://assets/audio/krampus/jk.mp3" id="26_sgl2t"]
+[ext_resource type="AudioStream" uid="uid://cu0g656kdly5a" path="res://assets/audio/krampus/naughty.mp3" id="27_qouja"]
+[ext_resource type="AudioStream" uid="uid://b866u1po6sapl" path="res://assets/audio/krampus/proudkrampy.mp3" id="28_wljb1"]
 
 [sub_resource type="Curve" id="Curve_j8tp3"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -154,6 +164,9 @@ size = Vector2(6457, 5000)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rysoc"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ssvqc"]
+load_path = "res://.godot/imported/christmas_frame.png-c79eca348b552b18c4340bbeb0ff10d6.ctex"
+
 [node name="Game" type="Node2D" unique_id=1440114828]
 script = ExtResource("1_kvpfn")
 
@@ -174,14 +187,6 @@ drag_vertical_enabled = true
 script = ExtResource("1_gee14")
 target = NodePath("../Player/Sleigh")
 
-[node name="SubViewport" type="SubViewport" parent="Camera2D" unique_id=417325533]
-
-[node name="SnowTrailParticles" parent="Camera2D/SubViewport" unique_id=1453323635 node_paths=PackedStringArray("player") instance=ExtResource("1_iywne")]
-player = NodePath("../../../Player/Sleigh")
-
-[node name="SnowTrailParticles2" parent="Camera2D/SubViewport" unique_id=74223109 node_paths=PackedStringArray("player") instance=ExtResource("1_iywne")]
-player = NodePath("../../../Player/Reindeer")
-
 [node name="SnowParticles" type="CPUParticles2D" parent="Camera2D" unique_id=1186872359]
 z_index = 1
 position = Vector2(-514, -578)
@@ -200,6 +205,14 @@ tangential_accel_max = 32.5
 tangential_accel_curve = SubResource("Curve_xsk3o")
 scale_amount_min = 0.1
 scale_amount_max = 0.1
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=417325533]
+
+[node name="SnowTrailParticles" parent="SubViewport" unique_id=1453323635 node_paths=PackedStringArray("player") instance=ExtResource("1_iywne")]
+player = NodePath("../../Player/Sleigh")
+
+[node name="SnowTrailParticles2" parent="SubViewport" unique_id=74223109 node_paths=PackedStringArray("player") instance=ExtResource("1_iywne")]
+player = NodePath("../../Player/Reindeer")
 
 [node name="Level" type="Node2D" parent="." unique_id=1613792478]
 
@@ -507,7 +520,43 @@ offset_bottom = 225.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.645, 0.645)
-script = ExtResource("7_ca42v")
+
+[node name="Santa" parent="UI/Control" unique_id=1585036562 instance=ExtResource("6_ir15t")]
+unique_name_in_owner = true
+modulate = Color(0.13873324, 0.41400778, 0.6458943, 1)
+z_index = 1
+layout_mode = 1
+anchor_left = 1.0060763
+anchor_top = 1.0
+anchor_right = 1.0060763
+anchor_bottom = 1.0
+offset_left = -331.0
+offset_top = -396.0
+offset_right = 181.0
+offset_bottom = 225.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.645, 0.645)
+texture = SubResource("CompressedTexture2D_ssvqc")
+lines = Array[AudioStream]([ExtResource("18_264po"), ExtResource("18_264po"), ExtResource("19_pl11u"), ExtResource("18_264po"), ExtResource("20_bhx41"), ExtResource("21_qnb83"), ExtResource("22_sww3w"), ExtResource("23_suyxu"), ExtResource("23_suyxu"), ExtResource("24_sgl2t")])
+
+[node name="Krampus" parent="UI/Control" unique_id=638742003 instance=ExtResource("6_ir15t")]
+unique_name_in_owner = true
+modulate = Color(0.5955114, 0.3374381, 0.14790452, 1)
+z_index = 1
+layout_mode = 1
+anchor_left = 1.0060763
+anchor_top = 1.0
+anchor_right = 1.0060763
+anchor_bottom = 1.0
+offset_left = -331.0
+offset_top = -396.0
+offset_right = 181.0
+offset_bottom = 225.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.645, 0.645)
+lines = Array[AudioStream]([ExtResource("25_suyxu"), ExtResource("26_sgl2t"), ExtResource("27_qouja"), ExtResource("28_wljb1")])
 
 [node name="Tutorial" type="Panel" parent="UI/Control" unique_id=709392084]
 process_mode = 3

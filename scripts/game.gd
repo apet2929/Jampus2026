@@ -3,7 +3,7 @@ extends Node
 @export var tutorial = true
 func _ready() -> void:
 	$GameTimer.timeout.connect(self.game_over)
-	Globals.tutorial_over.connect(tutorial_over)
+	Globals.tutorial_done.connect(tutorial_over)
 	if tutorial:
 		get_tree().paused = true
 

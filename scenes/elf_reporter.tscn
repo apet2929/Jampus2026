@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ytsg462yww23"]
 
 [ext_resource type="Texture2D" uid="uid://dn46fmhs2fbl1" path="res://assets/sprites/christmas_frame.png" id="1_xbphw"]
+[ext_resource type="Script" uid="uid://dx8xdyekmqoh" path="res://scripts/elf_reporter.gd" id="2_eedo6"]
 [ext_resource type="Texture2D" uid="uid://o1fwdvod0aod" path="res://assets/sprites/elf_reporter.png" id="2_ivj27"]
 
 [sub_resource type="Animation" id="Animation_xbphw"]
@@ -63,6 +64,7 @@ anchor_bottom = 0.9583333
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 1)
 texture = ExtResource("1_xbphw")
+script = ExtResource("2_eedo6")
 metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1984031078]
@@ -79,3 +81,5 @@ offset_bottom = 45.984985
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ivj27")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1509633981]
